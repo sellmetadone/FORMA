@@ -7,7 +7,7 @@
 | **Author** | sellmetadone |
 | **Telegram** | [@sofia_white_death](https://t.me/sofia_white_death) |
 | **License** | [MIT](./LICENSE) |
-| **Version** | 1.0.1 |
+| **Version** | **1.0.2** |
 | **Repo** | [github.com/sellmetadone/FORMA](https://github.com/sellmetadone/FORMA) |
 
 > *The desktop adapts to the user, not the other way around.*
@@ -21,9 +21,9 @@ FORMA is an open-source desktop app for **Windows 10/11** that lets you build a 
 ### One-click (recommended)
 
 1. Clone or download the repo so `package.json` is at the folder root.
-2. Double-click **`START.bat`** (or **`install-and-run.bat`** the first time).
+2. Double-click **`START.bat`** (first run uses admin UAC for desktop wallpaper / WorkerW).
 
-The batch files check Node/npm, repair broken npm prefix/cache (e.g. `EPERM` on `F:\\`), install deps, rebuild native modules, and start Electron + Vite.
+The batch checks Node/npm, repairs broken npm prefix/cache (e.g. `EPERM` on `F:\\`), installs deps, rebuilds native modules, and starts Electron + Vite.
 
 ### Commands
 
@@ -41,62 +41,54 @@ npm run electron:dev
 ### Production installer (Windows)
 
 ```bat
-npm run electron:build
+npm run release:win
 ```
 
-Installer appears in `release/FORMA-Setup-1.0.1.exe`.
+Installer: `release/FORMA-Setup-1.0.2.exe` (unsigned, requires Administrator).
 
-CI also builds the NSIS installer on every push to `main` — download from [Actions artifacts](https://github.com/sellmetadone/FORMA/actions). See [docs/CI.md](./docs/CI.md).
+Tag `v1.0.2` triggers GitHub Actions → Release with NSIS artifact. See [docs/CI.md](./docs/CI.md) and [RELEASE_NOTES.md](./RELEASE_NOTES.md).
 
-## Status (honest)
+## Status (honest) — 1.0.2
 
 | Area | State |
 |------|--------|
 | Foundation (Electron, SQLite, IPC, shell) | Working |
-| Themes (11 built-in) + Appearance | Working |
-| i18n (13 locales, RTL) | Working |
-| Workspace Studio | Working |
-| Widgets (8 types) | Working |
-| Profiles | Working |
-| Static wallpapers + multi-monitor | Working (Windows) |
-| Desktop wallpaper **crossfade** | Working (overlay → SPI/COM) |
-| Live desktop (WorkerW video/web/gif) | Working (best-effort on Win10/11) |
-| Icons / cursors | Working |
+| Themes (11) + Appearance + i18n (13, RTL) | Working |
+| Workspace Studio + Widgets | Working |
+| Profiles + snapshot backup/restore UX | Working |
+| Static wallpapers + multi-monitor + crossfade | Working (Windows) |
+| Live desktop (WorkerW video/web/gif) | Working **best-effort** on Win10/11 |
+| Admin elevation (START.bat + NSIS) | Working |
 | Command Palette / Global Search | Working |
-| Backup import/export | Working |
 | CI (typecheck, tests, Windows installer) | Configured |
-| Overall readiness | **~92% (1.0.1)** |
+| GitHub Release with `.exe` | **Push tag `v1.0.2` to publish** |
+| Overall | **~94% daily-driver** |
+
+### Known limits
+
+- Live wallpaper uses WorkerW when the OS allows it; otherwise a fallback layer is used.
+- Installer is not code-signed (`forceCodeSigning: false`).
+- Keep `build/icon.png` and `build/icon.ico` present before `electron:build`.
 
 ## Scripts
 
 | Command | Description |
 |---------|-------------|
-| `START.bat` | Install if needed + run |
-| `install-and-run.bat` | Full install + run |
-| `run.bat` | Run only (deps required) |
+| `START.bat` | Elevate + install if needed + run |
 | `npm run electron:dev` | Dev (Vite + Electron) |
-| `npm run build` | Production renderer + main |
-| `npm run electron:build` | NSIS installer |
-| `npm run typecheck` | TypeScript |
-| `npm test` | Vitest |
-| `npm run ci` | typecheck + test + build |
+| `npm run release:win` | rebuild native + production NSIS |
+| `npm run typecheck` / `npm test` / `npm run ci` | Checks |
 
 ## Architecture
 
 - **Electron** main + preload (`contextIsolation`, no `nodeIntegration`)
-- **React + TypeScript + Vite** renderer
+- **React + TypeScript + Vite**
 - **SQLite** (`better-sqlite3`) local store
 - **Zod**-validated IPC
-- Modular pages: Workspace, Themes, Wallpapers, Widgets, Profiles, Settings…
 
 ## Docs
 
-- [CHANGELOG](./CHANGELOG.md)
-- [CI](./docs/CI.md)
-- [SECURITY](./SECURITY.md)
-- [CONTRIBUTING](./CONTRIBUTING.md)
-- [ROADMAP](./ROADMAP-1.0.md)
-- [UI refresh](./UI-REFRESH.md)
+- [CHANGELOG](./CHANGELOG.md) · [RELEASE_NOTES](./RELEASE_NOTES.md) · [CI](./docs/CI.md) · [SECURITY](./SECURITY.md) · [ROADMAP](./ROADMAP-1.0.md) · [QA 1.0.2](./docs/QA-1.0.2.md)
 
 ## License
 

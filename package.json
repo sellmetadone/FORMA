@@ -13,6 +13,7 @@
     "preview": "npx vite preview",
     "electron:dev": "npx vite",
     "electron:build": "npm run build && npx electron-builder",
+    "release:win": "npm run rebuild:native && npm run build && npx electron-builder --win nsis",
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "tsc --noEmit",
