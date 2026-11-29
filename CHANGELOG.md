@@ -1,39 +1,38 @@
 # Changelog
 
-## [1.0.2] — 2026-11-19 — Snapshot UX · Icon · Desktop apply
+## [1.0.2] — 2026-11-19 / sync 2026-11-29 — Snapshot UX · Icon · Desktop apply · docs
 
 ### Snapshot
 - Full snapshot export (theme, locale, settings, workspace, widgets, wallpapers, profiles)
 - Restore preview with section checklist
 - Automatic safety backup JSON before restore
+- Settings UI: Export / Load / Restore snapshot
 
 ### Branding
-- Official FORMA geometric icon (window, tray, NSIS, favicon)
+- Official FORMA geometric icon paths (`build/icon.png`, `build/icon.ico`, `public/icon.svg`)
 
 ### Desktop
 - Unified image/video apply to real Windows desktop
 - Admin elevation for WorkerW reliability
 
 ### Release
+- `npm run release:win`
 - GitHub Actions tag `v*` → Release with NSIS installer
+- README status → 1.0.2 (~94%)
+- docs/QA-1.0.2.md smoke checklist
 
 ## [1.0.1] — 2026-11-14 — UI polish · desktop crossfade · CI
 
 ### UI
-- Restrained global typography, form focus, button press/hover states
-- Wallpaper thumbnails + animated in-app preview
-- Respects `prefers-reduced-motion`
+- Typography, focus, button states, wallpaper thumbnails
+- `prefers-reduced-motion`
 
 ### Desktop wallpaper
-- Crossfade overlay before SystemParametersInfo / DesktopWallpaper COM
+- Crossfade overlay before SystemParametersInfo / COM
 
-### CI / release
-- GitHub Actions: typecheck, unit tests, Vite build, Windows NSIS artifact
+### CI
+- typecheck, tests, Vite build, Windows NSIS artifact
 
 ## [1.0.0] — 2026-11-08 — First stable release
 
-- Full application source tree synchronized to GitHub
-- Live desktop WorkerW host + static COM wallpapers
-- Workspace Studio, widgets, themes (11), i18n (13 locales)
-- Profiles, backup import/export, command palette, global search
-- Tray, single-instance, autostart, SQLite persistence
+- Source on GitHub, WorkerW live desktop, Workspace Studio, themes, i18n, profiles, backup, tray, SQLite
