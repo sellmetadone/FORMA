@@ -48,6 +48,16 @@ Installer: `release/FORMA-Setup-1.0.2.exe` (unsigned, requires Administrator).
 
 Tag `v1.0.2` triggers GitHub Actions → Release with NSIS artifact. See [docs/CI.md](./docs/CI.md) and [RELEASE_NOTES.md](./RELEASE_NOTES.md).
 
+**App icons:** Binary icons are not in the repo (GitHub Contents API cannot reliably push PNG/ICO). Generate them locally before building the installer:
+
+```bat
+node scripts/generate-icons.mjs
+git add build/icon.png build/icon.ico public/favicon.png
+git commit -m "chore: app icons"
+```
+
+See [scripts/generate-icons.md](./scripts/generate-icons.md).
+
 ## Status (honest) — 1.0.2
 
 | Area | State |
@@ -68,7 +78,7 @@ Tag `v1.0.2` triggers GitHub Actions → Release with NSIS artifact. See [docs/C
 
 - Live wallpaper uses WorkerW when the OS allows it; otherwise a fallback layer is used.
 - Installer is not code-signed (`forceCodeSigning: false`).
-- Keep `build/icon.png` and `build/icon.ico` present before `electron:build`.
+- `build/icon.png` and `build/icon.ico` must exist before `electron:build` / `release:win`.
 
 ## Scripts
 
@@ -77,6 +87,7 @@ Tag `v1.0.2` triggers GitHub Actions → Release with NSIS artifact. See [docs/C
 | `START.bat` | Elevate + install if needed + run |
 | `npm run electron:dev` | Dev (Vite + Electron) |
 | `npm run release:win` | rebuild native + production NSIS |
+| `node scripts/generate-icons.mjs` | Generate app icons (ImageMagick or sharp) |
 | `npm run typecheck` / `npm test` / `npm run ci` | Checks |
 
 ## Architecture
