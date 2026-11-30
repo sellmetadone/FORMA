@@ -1,17 +1,19 @@
 # Generate FORMA icons
 
-Source mark: geometric F (white + sage on black).
+Binary icons (`build/icon.png`, `build/icon.ico`, `public/favicon.png`) cannot be reliably pushed through the GitHub Contents API from automated tools (base64 double-encoding / null-byte issues).
 
-From repo root (requires ImageMagick or Pillow):
+## On your machine (recommended)
 
-```bash
-# Prefer committed build/logo-source.png or public branding art
-convert build/logo-source.png -resize 256x256 build/icon.png
-convert build/icon-16.png build/icon-32.png build/icon-48.png build/icon-256.png build/icon.ico
+```bat
+git pull origin main
+node scripts/generate-icons.mjs
+git add build/icon.png build/icon.ico public/favicon.png public/icon-256.png
+git commit -m "chore: add generated app icons"
+git push origin main
 ```
 
-electron-builder reads:
-- `build/icon.png`
-- `build/icon.ico` (Windows)
+Requires ImageMagick (`convert`) or `npm i -D sharp`.
 
-Package.json already sets `build.icon` and `build.win.icon`.
+## CI note
+
+The `release.yml` workflow will fail the NSIS build if `build/icon.png` / `build/icon.ico` are missing. Generate them locally and commit, or add a generation step before `electron-builder`.
