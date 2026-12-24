@@ -31,10 +31,12 @@
     "lucide-react": "^0.469.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
+    "systeminformation": "^6.3.2",
     "zod": "^3.24.1",
     "zustand": "^5.0.2"
   },
   "devDependencies": {
+    "@playwright/test": "^1.49.1",
     "@types/better-sqlite3": "^7.6.12",
     "@types/node": "^22.10.2",
     "@types/react": "^18.3.18",
@@ -48,8 +50,7 @@
     "vite-plugin-electron": "^0.28.8",
     "vite-plugin-electron-renderer": "^0.14.6",
     "vitest": "^2.1.8",
-    "wait-on": "^8.0.1",
-    "@playwright/test": "^1.49.1"
+    "wait-on": "^8.0.1"
   },
   "build": {
     "appId": "com.sellmetadone.forma",
@@ -60,9 +61,19 @@
       "output": "release",
       "buildResources": "build"
     },
-    "files": ["dist/**/*", "dist-electron/**/*"],
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*"
+    ],
     "win": {
-      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
       "artifactName": "FORMA-Setup-${version}.${ext}",
       "requestedExecutionLevel": "requireAdministrator",
       "icon": "build/icon.ico"
@@ -76,14 +87,29 @@
     },
     "publish": null,
     "forceCodeSigning": false,
-    "asarUnpack": ["**/*.node"]
+    "asarUnpack": [
+      "**/*.node"
+    ]
   },
   "repository": {
     "type": "git",
     "url": "https://github.com/sellmetadone/FORMA.git"
   },
   "homepage": "https://github.com/sellmetadone/FORMA",
-  "bugs": { "url": "https://github.com/sellmetadone/FORMA/issues" },
-  "engines": { "node": ">=18" },
-  "keywords": ["forma", "windows", "desktop", "wallpaper", "customization", "electron", "workspace", "themes"]
+  "bugs": {
+    "url": "https://github.com/sellmetadone/FORMA/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "forma",
+    "windows",
+    "desktop",
+    "wallpaper",
+    "customization",
+    "electron",
+    "workspace",
+    "themes"
+  ]
 }

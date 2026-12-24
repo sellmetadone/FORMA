@@ -13,6 +13,7 @@ export const en: Messages = {
   'nav.profiles': 'Profiles',
   'nav.icons': 'Icons & Cursors',
   'nav.settings': 'Settings',
+  'nav.taskManager': 'Task Manager',
   'header.overview': 'Overview',
   'header.workspace': 'Workspace Studio',
   'header.themes': 'Theme Studio',

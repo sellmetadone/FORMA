@@ -11,6 +11,7 @@ export const cs: Messages = {
   'nav.appearance': 'Vzhled',
   'nav.profiles': 'Profily',
   'nav.settings': 'Nastavení',
+  'nav.taskManager': 'Task Manager',
   'common.save': 'Uložit',
   'common.delete': 'Smazat',
   'common.create': 'Vytvořit',

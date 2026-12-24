@@ -11,6 +11,7 @@ export const surzhyk: Messages = {
   'nav.appearance': 'Оформлення',
   'nav.profiles': 'Профілі',
   'nav.settings': 'Настройки',
+  'nav.taskManager': 'Task Manager',
   'common.save': 'Сохранить',
   'common.delete': 'Удалить',
   'common.create': 'Створити',

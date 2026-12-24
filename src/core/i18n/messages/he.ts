@@ -11,6 +11,7 @@ export const he: Messages = {
   'nav.appearance': 'מראה',
   'nav.profiles': 'פרופילים',
   'nav.settings': 'הגדרות',
+  'nav.taskManager': 'Task Manager',
   'common.save': 'שמור',
   'common.delete': 'מחק',
   'common.create': 'צור',

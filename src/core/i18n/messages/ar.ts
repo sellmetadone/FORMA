@@ -11,6 +11,7 @@ export const ar: Messages = {
   'nav.appearance': 'المظهر',
   'nav.profiles': 'الملفات الشخصية',
   'nav.settings': 'الإعدادات',
+  'nav.taskManager': 'Task Manager',
   'common.save': 'حفظ',
   'common.delete': 'حذف',
   'common.create': 'إنشاء',

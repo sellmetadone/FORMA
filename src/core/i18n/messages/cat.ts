@@ -12,6 +12,7 @@ export const cat: Messages = {
   'nav.appearance': 'Вигляд котика',
   'nav.profiles': 'Профілі котів',
   'nav.settings': 'Мяу-налаштування',
+  'nav.taskManager': 'Task Manager',
   'common.save': 'Мур-зберегти',
   'common.delete': 'Мяу-видалити',
   'common.create': 'Народити',

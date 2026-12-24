@@ -104,7 +104,8 @@ export type PageId =
   | 'layouts'
   | 'profiles'
   | 'icons'
-  | 'settings';
+  | 'settings'
+  | 'task-manager';
 
 export type WidgetTypeId =
   | 'clock'

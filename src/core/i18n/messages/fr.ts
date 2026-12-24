@@ -11,6 +11,7 @@ export const fr: Messages = {
   'nav.appearance': 'Apparence',
   'nav.profiles': 'Profils',
   'nav.settings': 'Paramètres',
+  'nav.taskManager': 'Task Manager',
   'common.save': 'Enregistrer',
   'common.delete': 'Supprimer',
   'common.create': 'Créer',

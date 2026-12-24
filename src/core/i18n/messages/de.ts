@@ -12,6 +12,7 @@ export const de: Messages = {
   'nav.layouts': 'Layouts',
   'nav.profiles': 'Profile',
   'nav.settings': 'Einstellungen',
+  'nav.taskManager': 'Task Manager',
   'common.save': 'Speichern',
   'common.delete': 'Löschen',
   'common.create': 'Erstellen',

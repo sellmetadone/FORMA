@@ -11,6 +11,7 @@ export const zh: Messages = {
   'nav.appearance': '外观',
   'nav.profiles': '配置文件',
   'nav.settings': '设置',
+  'nav.taskManager': 'Task Manager',
   'common.save': '保存',
   'common.delete': '删除',
   'common.create': '创建',

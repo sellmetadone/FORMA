@@ -9,6 +9,7 @@ import { LayoutsPage } from '@/pages/LayoutsPage';
 import { ProfilesPage } from '@/pages/ProfilesPage';
 import { SettingsPage } from '@/pages/SettingsPage';
 import { IconsPage } from '@/pages/IconsPage';
+import { TaskManagerPage } from '@/pages/TaskManagerPage';
 import styles from './MainContent.module.css';
 
 export function MainContent() {
@@ -33,6 +34,8 @@ export function MainContent() {
       case 'profiles':
         return <ProfilesPage />;
       case 'icons':
+      case 'task-manager':
+        return <TaskManagerPage />;
         return <IconsPage />;
       case 'settings':
         return <SettingsPage />;

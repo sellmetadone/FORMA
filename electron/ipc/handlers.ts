@@ -1,3 +1,4 @@
+import { getPerformanceSnapshot, getProcessList, killProcess } from "../windows/taskManager";
 import { ipcMain, app, dialog } from 'electron';
 import type { DatabaseService } from '../services/database';
 import {
@@ -173,6 +174,13 @@ export function registerIpcHandlers(db: DatabaseService | null) {
   });
 
   handle('system:getStats', () => getSystemStats());
+  handle('system:getPerformance', () => getPerformanceSnapshot());
+  handle('system:getProcesses', () => getProcessList());
+  handle('system:killProcess', (pid) => {
+    const n = Number(pid);
+    if (!Number.isInteger(n) || n <= 0) throw new Error("Invalid PID");
+    return killProcess(n);
+  });
   handle('system:getDisplays', () => getDisplays());
   handle('system:getAutostart', () => getAutostartEnabled());
   handle('system:setAutostart', (enabled) => {

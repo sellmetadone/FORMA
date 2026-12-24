@@ -1,4 +1,5 @@
 import {
+  Activity,
   LayoutDashboard,
   Layout,
   Palette,
@@ -27,6 +28,7 @@ const NAV_ITEMS: { id: PageId; labelKey: string; icon: React.ReactNode }[] = [
   { id: 'layouts', labelKey: 'nav.layouts', icon: <Grid3x3 size={18} strokeWidth={1.75} /> },
   { id: 'profiles', labelKey: 'nav.profiles', icon: <Users size={18} strokeWidth={1.75} /> },
   { id: 'icons', labelKey: 'nav.icons', icon: <MousePointer2 size={18} strokeWidth={1.75} /> },
+  { id: 'task-manager', labelKey: 'nav.taskManager', icon: <Activity size={18} strokeWidth={1.75} /> },
   { id: 'settings', labelKey: 'nav.settings', icon: <Settings size={18} strokeWidth={1.75} /> },
 ];
 
