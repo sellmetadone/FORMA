@@ -13,7 +13,7 @@ export const uk: Messages = {
   'nav.profiles': 'Профілі',
   'nav.icons': 'Іконки та курсори',
   'nav.settings': 'Налаштування',
-  'nav.taskManager': 'Task Manager',
+  'nav.taskManager': 'Диспетчер задач',
   'header.workspace': 'Студія робочого простору',
   'header.themes': 'Студія тем',
   'appearance.title': 'Центр персоналізації',

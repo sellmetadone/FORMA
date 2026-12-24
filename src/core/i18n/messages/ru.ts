@@ -14,7 +14,7 @@ export const ru: Messages = {
   'nav.profiles': 'Профили',
   'nav.icons': 'Иконки и курсоры',
   'nav.settings': 'Настройки',
-  'nav.taskManager': 'Task Manager',
+  'nav.taskManager': 'Диспетчер задач',
   'header.overview': 'Обзор',
   'header.workspace': 'Студия рабочего пространства',
   'header.themes': 'Студия тем',
